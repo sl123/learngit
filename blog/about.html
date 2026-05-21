@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>关于我 - 我的个人博客</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍</text></svg>">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo">MyBlog</a>
+      <nav class="main-nav">
+        <a href="index.html">首页</a>
+        <a href="archive.html">归档</a>
+        <a href="about.html" class="active">关于</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="切换主题">
+          <span class="icon-sun">☀️</span>
+          <span class="icon-moon">🌙</span>
+        </button>
+      </nav>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="about-page">
+      <h1>关于我</h1>
+
+      <div class="about-content">
+        <div class="about-intro">
+          <div class="avatar-placeholder">👨‍💻</div>
+          <div class="about-text">
+            <p>你好！我是一名热爱技术的全栈开发者。</p>
+            <p>我热衷于学习新技术、解决复杂问题，并通过博客分享我的技术心得和编程经验。在这里，你会找到关于前端开发、后端架构、DevOps 以及软件工程最佳实践等方面的文章。</p>
+          </div>
+        </div>
+
+        <section class="about-section">
+          <h2>技术栈</h2>
+          <div class="skills-grid">
+            <div class="skill-category">
+              <h3>前端</h3>
+              <ul>
+                <li>HTML5 / CSS3</li>
+                <li>JavaScript / TypeScript</li>
+                <li>React / Vue.js</li>
+                <li>Tailwind CSS</li>
+              </ul>
+            </div>
+            <div class="skill-category">
+              <h3>后端</h3>
+              <ul>
+                <li>Node.js / Express</li>
+                <li>Python / Django</li>
+                <li>Java / Spring Boot</li>
+                <li>PostgreSQL / MongoDB</li>
+              </ul>
+            </div>
+            <div class="skill-category">
+              <h3>工具</h3>
+              <ul>
+                <li>Git / GitHub</li>
+                <li>Docker / K8s</li>
+                <li>CI/CD</li>
+                <li>Linux</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="about-section">
+          <h2>联系方式</h2>
+          <div class="contact-info">
+            <p>如果你有任何问题或合作意向，欢迎通过以下方式联系我：</p>
+            <ul class="contact-list">
+              <li>📧 Email: <a href="mailto:hello@example.com">hello@example.com</a></li>
+              <li>🐙 GitHub: <a href="https://github.com" target="_blank" rel="noopener">github.com/myname</a></li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 MyBlog. 使用 ❤️ 构建</p>
+      <div class="footer-links">
+        <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+        <a href="about.html">关于我</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

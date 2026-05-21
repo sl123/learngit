@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RESTful API 设计最佳实践 - 我的个人博客</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍</text></svg>">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">MyBlog</a>
+      <nav class="main-nav">
+        <a href="../index.html">首页</a>
+        <a href="../archive.html">归档</a>
+        <a href="../about.html">关于</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="切换主题">
+          <span class="icon-sun">☀️</span>
+          <span class="icon-moon">🌙</span>
+        </button>
+      </nav>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="post-page">
+      <div class="post-header">
+        <h1>RESTful API 设计最佳实践</h1>
+        <div class="post-meta">
+          <span class="post-date">2026-05-05</span>
+          <span class="post-tag">后端开发</span>
+        </div>
+      </div>
+
+      <div class="post-content">
+        <p>RESTful API 是目前 Web 服务开发中最广泛采用的架构风格。一个设计良好的 API 不仅易于使用，还能提升开发效率和系统可维护性。本文将探讨设计 RESTful API 的关键原则和最佳实践。</p>
+
+        <h2>资源命名规范</h2>
+        <p>RESTful API 的核心是资源（Resource）。URL 应该代表资源而非操作：</p>
+
+        <pre><code># 推荐 - 使用名词表示资源
+GET    /api/v1/users          # 获取用户列表
+GET    /api/v1/users/123      # 获取指定用户
+POST   /api/v1/users          # 创建用户
+PUT    /api/v1/users/123      # 更新用户
+DELETE /api/v1/users/123      # 删除用户
+
+# 不推荐 - 在 URL 中使用动词
+GET    /api/getUsers
+POST   /api/createUser
+POST   /api/deleteUser/123</code></pre>
+
+        <h3>命名建议</h3>
+        <ul>
+          <li>使用复数名词：<code>/users</code> 而非 <code>/user</code></li>
+          <li>使用小写字母和连字符：<code>/user-profiles</code> 而非 <code>/userProfiles</code></li>
+          <li>使用嵌套表示关联：<code>/users/123/posts</code> 表示用户 123 的文章</li>
+        </ul>
+
+        <h2>HTTP 状态码</h2>
+        <p>正确使用 HTTP 状态码能让客户端更容易处理响应：</p>
+
+        <pre><code>200 OK           - 请求成功
+201 Created      - 资源创建成功
+204 No Content   - 删除成功，无返回内容
+400 Bad Request  - 客户端请求参数错误
+401 Unauthorized - 未认证
+403 Forbidden    - 已认证但无权限
+404 Not Found    - 资源不存在
+422 Unprocessable - 验证失败
+500 Server Error - 服务器内部错误</code></pre>
+
+        <h2>统一的响应格式</h2>
+        <p>保持一致的响应结构有助于前端统一处理：</p>
+
+        <pre><code>// 成功响应
+{
+  "code": 200,
+  "message": "success",
+  "data": {
+    "id": 123,
+    "name": "张三",
+    "email": "zhangsan@example.com"
+  }
+}
+
+// 错误响应
+{
+  "code": 400,
+  "message": "参数验证失败",
+  "errors": [
+    { "field": "email", "message": "邮箱格式不正确" }
+  ]
+}</code></pre>
+
+        <h2>分页与过滤</h2>
+        <p>列表类 API 必须支持分页，避免返回过多数据：</p>
+
+        <pre><code>GET /api/v1/posts?page=1&per_page=20&sort=-created_at
+GET /api/v1/posts?category=tech&status=published</code></pre>
+
+        <p>响应中应包含分页元数据：</p>
+
+        <pre><code>{
+  "data": [...],
+  "meta": {
+    "current_page": 1,
+    "per_page": 20,
+    "total": 156,
+    "total_pages": 8
+  }
+}</code></pre>
+
+        <h2>版本管理</h2>
+        <p>API 版本管理能确保向后兼容：</p>
+        <ul>
+          <li>URL 路径版本：<code>/api/v1/users</code>（最常用）</li>
+          <li>请求头版本：<code>Accept: application/vnd.myapi.v1+json</code></li>
+          <li>查询参数版本：<code>/api/users?version=1</code></li>
+        </ul>
+
+        <blockquote>推荐使用 URL 路径版本，因为它最直观、最容易理解和调试。</blockquote>
+
+        <h2>认证与安全</h2>
+        <p>API 安全性至关重要：</p>
+        <ul>
+          <li>使用 HTTPS 加密传输</li>
+          <li>使用 JWT 或 OAuth 2.0 进行认证</li>
+          <li>实施请求频率限制（Rate Limiting）</li>
+          <li>验证和清洗所有输入数据</li>
+          <li>在响应头中返回安全相关信息</li>
+        </ul>
+
+        <h2>总结</h2>
+        <p>设计良好的 RESTful API 应该直观、一致、安全。遵循这些最佳实践，可以帮助你构建出专业级别的 Web API，提升前后端协作效率，并降低系统的维护成本。</p>
+      </div>
+
+      <nav class="post-nav">
+        <a href="git-workflow-guide.html">← Git 工作流实战指南</a>
+        <span></span>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 MyBlog. 使用 ❤️ 构建</p>
+      <div class="footer-links">
+        <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+        <a href="../about.html">关于我</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

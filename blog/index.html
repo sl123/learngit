@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的个人博客</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍</text></svg>">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo">MyBlog</a>
+      <nav class="main-nav">
+        <a href="index.html" class="active">首页</a>
+        <a href="archive.html">归档</a>
+        <a href="about.html">关于</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="切换主题">
+          <span class="icon-sun">☀️</span>
+          <span class="icon-moon">🌙</span>
+        </button>
+      </nav>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>欢迎来到我的博客</h1>
+      <p class="hero-subtitle">记录技术成长 · 分享编程心得 · 探索前沿技术</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="posts-section">
+      <h2 class="section-title">最新文章</h2>
+      <div class="posts-grid">
+
+        <article class="post-card">
+          <div class="post-card-meta">
+            <span class="post-date">2026-05-20</span>
+            <span class="post-tag">前端开发</span>
+          </div>
+          <h3><a href="posts/modern-css-techniques.html">现代 CSS 技巧：构建优雅的响应式布局</a></h3>
+          <p class="post-excerpt">深入探索 CSS Grid、Flexbox 和容器查询等现代 CSS 特性，学习如何构建灵活、优雅的响应式页面布局。</p>
+          <a href="posts/modern-css-techniques.html" class="read-more">阅读全文 →</a>
+        </article>
+
+        <article class="post-card">
+          <div class="post-card-meta">
+            <span class="post-date">2026-05-15</span>
+            <span class="post-tag">JavaScript</span>
+          </div>
+          <h3><a href="posts/javascript-async-patterns.html">JavaScript 异步编程模式详解</a></h3>
+          <p class="post-excerpt">从回调函数到 Promise，再到 async/await，全面梳理 JavaScript 异步编程的演进历程与最佳实践。</p>
+          <a href="posts/javascript-async-patterns.html" class="read-more">阅读全文 →</a>
+        </article>
+
+        <article class="post-card">
+          <div class="post-card-meta">
+            <span class="post-date">2026-05-10</span>
+            <span class="post-tag">Git</span>
+          </div>
+          <h3><a href="posts/git-workflow-guide.html">Git 工作流实战指南</a></h3>
+          <p class="post-excerpt">介绍常用的 Git 工作流模式，包括 Git Flow、GitHub Flow 等，帮助团队高效协作开发。</p>
+          <a href="posts/git-workflow-guide.html" class="read-more">阅读全文 →</a>
+        </article>
+
+        <article class="post-card">
+          <div class="post-card-meta">
+            <span class="post-date">2026-05-05</span>
+            <span class="post-tag">后端开发</span>
+          </div>
+          <h3><a href="posts/restful-api-design.html">RESTful API 设计最佳实践</a></h3>
+          <p class="post-excerpt">探讨 RESTful API 的设计原则、命名规范、错误处理和版本管理，打造专业级别的 Web API。</p>
+          <a href="posts/restful-api-design.html" class="read-more">阅读全文 →</a>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 MyBlog. 使用 ❤️ 构建</p>
+      <div class="footer-links">
+        <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+        <a href="about.html">关于我</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

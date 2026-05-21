@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Git 工作流实战指南 - 我的个人博客</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">MyBlog</a>
+      <nav class="main-nav">
+        <a href="../index.html">首页</a>
+        <a href="../archive.html">归档</a>
+        <a href="../about.html">关于</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="切换主题">
+          <span class="icon-sun">☀️</span>
+          <span class="icon-moon">🌙</span>
+        </button>
+      </nav>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="post-page">
+      <div class="post-header">
+        <h1>Git 工作流实战指南</h1>
+        <div class="post-meta">
+          <span class="post-date">2026-05-10</span>
+          <span class="post-tag">Git</span>
+        </div>
+      </div>
+
+      <div class="post-content">
+        <p>Git 是现代软件开发中不可或缺的版本控制工具。选择合适的工作流模式对团队协作效率有着重要影响。</p>
+
+        <h2>Git Flow</h2>
+        <p>Git Flow 是最经典的分支管理模型，定义了以下主要分支：</p>
+        <ul>
+          <li><code>main</code>：生产环境代码，始终保持可部署状态</li>
+          <li><code>develop</code>：开发分支，包含最新的开发成果</li>
+          <li><code>feature/*</code>：功能分支，从 develop 分出</li>
+          <li><code>release/*</code>：发布分支，用于准备发布</li>
+          <li><code>hotfix/*</code>：热修复分支，用于紧急修复</li>
+        </ul>
+        <pre><code># 创建功能分支
+git checkout develop
+git checkout -b feature/user-auth
+
+# 开发完成后合并回 develop
+git checkout develop
+git merge --no-ff feature/user-auth
+git branch -d feature/user-auth</code></pre>
+        <blockquote>Git Flow 适合有明确发布周期的项目。</blockquote>
+
+        <h2>GitHub Flow</h2>
+        <p>GitHub Flow 是一种更简单的工作流：</p>
+        <ol>
+          <li>从 <code>main</code> 创建功能分支</li>
+          <li>在功能分支上提交代码</li>
+          <li>创建 Pull Request</li>
+          <li>进行代码审查</li>
+          <li>合并到 <code>main</code> 并部署</li>
+        </ol>
+        <pre><code># 创建功能分支
+git checkout main
+git pull origin main
+git checkout -b add-search-feature
+
+# 开发并提交
+git add .
+git commit -m "feat: 添加搜索功能"
+git push origin add-search-feature</code></pre>
+
+        <h2>提交规范</h2>
+        <p>建议使用 Conventional Commits 规范：</p>
+        <ul>
+          <li><code>feat:</code> 新功能</li>
+          <li><code>fix:</code> 修复 bug</li>
+          <li><code>docs:</code> 文档变更</li>
+          <li><code>refactor:</code> 重构代码</li>
+          <li><code>test:</code> 添加或修改测试</li>
+        </ul>
+
+        <h2>总结</h2>
+        <p>没有放之四海而皆准的 Git 工作流。小型团队适合 GitHub Flow；大型项目则更适合 Git Flow。关键是团队达成共识，保持一致性。</p>
+      </div>
+
+      <nav class="post-nav">
+        <a href="javascript-async-patterns.html">← JavaScript 异步编程</a>
+        <a href="restful-api-design.html">RESTful API 设计 →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 MyBlog. 使用 ❤️ 构建</p>
+      <div class="footer-links">
+        <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+        <a href="../about.html">关于我</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
