@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript 异步编程模式详解 - 我的个人博客</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍</text></svg>">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">MyBlog</a>
+      <nav class="main-nav">
+        <a href="../index.html">首页</a>
+        <a href="../archive.html">归档</a>
+        <a href="../about.html">关于</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="切换主题">
+          <span class="icon-sun">☀️</span>
+          <span class="icon-moon">🌙</span>
+        </button>
+      </nav>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="post-page">
+      <div class="post-header">
+        <h1>JavaScript 异步编程模式详解</h1>
+        <div class="post-meta">
+          <span class="post-date">2026-05-15</span>
+          <span class="post-tag">JavaScript</span>
+        </div>
+      </div>
+
+      <div class="post-content">
+        <p>JavaScript 是一门单线程语言，但通过事件循环（Event Loop）机制，它能够高效地处理异步操作。本文将梳理 JavaScript 异步编程的几种核心模式。</p>
+
+        <h2>回调函数（Callback）</h2>
+        <p>回调函数是最早的异步处理方式。虽然简单直接，但嵌套过深会导致"回调地狱"：</p>
+
+        <pre><code>getData(function(a) {
+  getMoreData(a, function(b) {
+    getEvenMoreData(b, function(c) {
+      console.log('最终结果:', c);
+    });
+  });
+});</code></pre>
+
+        <p>这种层层嵌套的代码难以阅读和维护，也难以进行错误处理。</p>
+
+        <h2>Promise</h2>
+        <p>Promise 的出现极大地改善了异步代码的可读性。它代表一个异步操作的最终完成或失败：</p>
+
+        <pre><code>function fetchUserData(userId) {
+  return fetch(`/api/users/${userId}`)
+    .then(response => {
+      if (!response.ok) throw new Error('请求失败');
+      return response.json();
+    })
+    .then(data => {
+      console.log('用户数据:', data);
+      return data;
+    })
+    .catch(error => {
+      console.error('获取用户数据出错:', error);
+    });
+}</code></pre>
+
+        <p>Promise 链式调用解决了回调地狱的问题，并提供了统一的错误处理方式。</p>
+
+        <h3>Promise.all 和 Promise.race</h3>
+        <p>当需要并行处理多个异步操作时，<code>Promise.all</code> 非常有用：</p>
+
+        <pre><code>const promises = [
+  fetch('/api/users'),
+  fetch('/api/posts'),
+  fetch('/api/comments')
+];
+
+Promise.all(promises)
+  .then(responses => Promise.all(responses.map(r => r.json())))
+  .then(([users, posts, comments]) => {
+    console.log('所有数据已加载');
+  });</code></pre>
+
+        <h2>Async/Await</h2>
+        <p><code>async/await</code> 是 Promise 的语法糖，让异步代码看起来像同步代码一样直观：</p>
+
+        <pre><code>async function loadDashboard() {
+  try {
+    const userResponse = await fetch('/api/user');
+    const user = await userResponse.json();
+
+    const postsResponse = await fetch(`/api/posts?userId=${user.id}`);
+    const posts = await postsResponse.json();
+
+    return { user, posts };
+  } catch (error) {
+    console.error('加载仪表盘失败:', error);
+    throw error;
+  }
+}</code></pre>
+
+        <blockquote>async/await 让异步代码的可读性大幅提升，配合 try/catch 可以自然地处理错误。</blockquote>
+
+        <h2>错误处理最佳实践</h2>
+        <p>无论使用哪种异步模式，良好的错误处理都至关重要：</p>
+        <ul>
+          <li>始终捕获可能的错误，避免未处理的 Promise 拒绝</li>
+          <li>为不同类型的错误提供有意义的错误信息</li>
+          <li>在适当的层级处理错误，避免重复处理</li>
+          <li>考虑使用全局错误处理器作为最后的安全网</li>
+        </ul>
+
+        <h2>总结</h2>
+        <p>从回调到 Promise 再到 async/await，JavaScript 的异步编程方式不断进化。在现代开发中，推荐优先使用 async/await，它提供了最好的可读性和错误处理体验。理解 Promise 是基础，因为 async/await 本质上就是 Promise 的封装。</p>
+      </div>
+
+      <nav class="post-nav">
+        <a href="modern-css-techniques.html">← 现代 CSS 技巧</a>
+        <a href="git-workflow-guide.html">Git 工作流实战指南 →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 MyBlog. 使用 ❤️ 构建</p>
+      <div class="footer-links">
+        <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+        <a href="../about.html">关于我</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
